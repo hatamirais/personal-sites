@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Al-Blogish">
+  <div class="py-12 sm:py-20">
+    <div class="mb-12">
+      <h1 class="text-5xl sm:text-7xl font-bold font-['Outfit'] tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-500 mb-4">
+        Greetings, stranger
+      </h1>
+      <div class="h-1 w-20 bg-teal-500 rounded-full"></div>
+    </div>
+
+    <div class="max-w-2xl">
+      <p class="text-xl sm:text-2xl text-gray-400 leading-relaxed font-light mb-8">
+        Welcome to my digital corner. I'm a security enthusiast and developer building things in the cyber space.
+      </p>
+      
+      <div class="flex flex-wrap gap-4 mt-10">
+        <a href="/blog" class="group px-6 py-3 bg-white text-black font-semibold rounded-full hover:bg-teal-400 transition-all duration-300 flex items-center gap-2">
+          Read Blog
+          <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+        </a>
+        <a href="/project" class="px-6 py-3 bg-gray-800/50 text-white font-semibold rounded-full hover:bg-gray-700 transition-all border border-gray-700">
+          View Projects
+        </a>
+      </div>
+    </div>
+  </div>
+</Layout>

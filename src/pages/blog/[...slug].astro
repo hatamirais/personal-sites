@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const blogEntries = await getCollection('blog');
+  return blogEntries.map(entry => ({
+    params: { slug: entry.slug }, props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+---
+
+<Layout title={entry.data.title}>
+  <div class="py-12 sm:py-16">
+    <div class="max-w-4xl mx-auto">
+      <div class="mb-12">
+        <a href="/blog" class="inline-flex items-center gap-2 text-teal-400 hover:text-teal-300 transition-colors mb-8 group">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          Back to Blog
+        </a>
+        <h1 class="text-4xl sm:text-5xl font-bold font-['Outfit'] text-white mb-6 leading-tight">
+          {entry.data.title}
+        </h1>
+        <div class="flex items-center gap-4 text-gray-400 text-sm">
+          <span class="px-3 py-1 bg-teal-500/10 text-teal-500 rounded-full font-bold uppercase tracking-widest text-xs">
+            {entry.data.language === 'id' ? 'Bahasa Indonesia' : 'English'}
+          </span>
+          {entry.data.date && (
+            <>
+              <span class="h-1 w-1 bg-gray-700 rounded-full"></span>
+              <span>{entry.data.date.toLocaleDateString()}</span>
+            </>
+          )}
+        </div>
+      </div>
+      
+      <article class="prose prose-lg dark:prose-invert max-w-none 
+        prose-headings:font-['Outfit'] prose-headings:text-white
+        prose-p:text-gray-400 prose-p:leading-relaxed
+        prose-img:rounded-2xl prose-img:shadow-2xl prose-img:border prose-img:border-gray-800
+        prose-a:text-teal-400 hover:prose-a:text-teal-300 transition-all
+        prose-strong:text-white prose-code:text-teal-300
+        prose-pre:bg-gray-900/50 prose-pre:border prose-pre:border-gray-800 prose-pre:backdrop-blur-sm">
+        <Content />
+      </article>
+    </div>
+  </div>
+</Layout>

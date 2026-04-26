@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+
+const projects = await getCollection('projects');
+---
+
+<Layout title="Al-Project">
+  <div class="py-12">
+    <div class="mb-12">
+      <h1 class="text-4xl font-bold font-['Outfit'] mb-4">Projects</h1>
+      <div class="h-1 w-12 bg-teal-500 rounded-full"></div>
+    </div>
+
+    {projects.length === 0 ? (
+      <div class="bg-gray-800/30 border border-gray-700 rounded-2xl p-12 text-center">
+        <p class="text-gray-400 text-lg italic">
+          More projects coming soon...
+        </p>
+      </div>
+    ) : (
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {projects.map((project) => (
+          <div class="group relative bg-gray-800/20 hover:bg-gray-800/40 border border-gray-800 hover:border-gray-700 rounded-2xl p-8 transition-all duration-300 backdrop-blur-sm overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
+               <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+            </div>
+            <h3 class="text-2xl font-bold mb-3 group-hover:text-teal-400 transition-colors">{project.data.title}</h3>
+            <p class="text-gray-400 leading-relaxed mb-6 line-clamp-3">
+              {project.data.description}
+            </p>
+            {project.data.link && (
+              <a href={project.data.link} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-white font-medium group/link">
+                <span>View Project</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 group-hover/link:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </a>
+            )}
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+</Layout>

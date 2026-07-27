@@ -1,6 +1,8 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const withBase = (path: string) => `${base}${path.replace(/^\//, '')}`;
 const navItems = [
   { label: 'Home', href: '/' },
   { label: 'Blog', href: '/blog' },
@@ -8,7 +10,8 @@ const navItems = [
   { label: 'Profile', href: '/profile' }
 ];
 
-const currentPath = Astro.url.pathname;
+const basePath = base.replace(/\/$/, '');
+const currentPath = Astro.url.pathname.replace(basePath, '') || '/';
 const isActive = (href: string) => {
     if (href === '/') return currentPath === href;
     return currentPath.startsWith(href);
@@ -16,19 +19,19 @@ const isActive = (href: string) => {
 ---
 
 <header class="sticky top-0 z-50 w-full backdrop-blur-md bg-[#0f1115]/80 border-b border-gray-800/50 py-4">
-  <div class="container mx-auto px-4 flex items-center justify-between">
+  <div class="container mx-auto px-4 flex flex-wrap items-center justify-between gap-4">
     <div class="flex items-center gap-8">
-      <a href="/" class="text-2xl font-bold font-['Outfit'] tracking-tighter text-white hover:text-teal-400 transition-colors">
+      <a href={withBase('/')} class="text-2xl font-bold font-['Outfit'] tracking-tighter text-white hover:text-teal-400 transition-colors">
         Althemier<span class="text-teal-500">.</span>
       </a>
-      <nav class="hidden md:block">
-        <ul class="flex space-x-1">
+      <nav class="hidden sm:block">
+        <ul class="flex flex-wrap gap-1">
           {navItems.map((item) => (
             <li>
               <a 
-                href={item.href} 
+                href={withBase(item.href)} 
                 class:list={[
-                  "px-4 py-2 rounded-full transition-all duration-300 text-sm font-medium",
+                  "px-3 py-2 rounded-full transition-all duration-300 text-sm font-medium",
                   isActive(item.href) 
                       ? "text-teal-400 bg-teal-500/10" 
                       : "text-gray-400 hover:text-white hover:bg-white/5",
@@ -44,5 +47,24 @@ const isActive = (href: string) => {
     <div class="flex items-center gap-4">
       <ThemeToggle />
     </div>
+    <nav class="w-full sm:hidden">
+      <ul class="flex gap-1 overflow-x-auto">
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={withBase(item.href)}
+              class:list={[
+                "block whitespace-nowrap px-3 py-2 rounded-full transition-all duration-300 text-sm font-medium",
+                isActive(item.href)
+                    ? "text-teal-400 bg-teal-500/10"
+                    : "text-gray-400 hover:text-white hover:bg-white/5",
+              ]}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   </div>
 </header>

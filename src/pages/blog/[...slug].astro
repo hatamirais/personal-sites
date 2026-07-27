@@ -2,6 +2,9 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const withBase = (path: string) => `${base}${path.replace(/^\//, '')}`;
+
 export async function getStaticPaths() {
   const blogEntries = await getCollection('blog');
   return blogEntries.map(entry => ({
@@ -17,7 +20,7 @@ const { Content } = await entry.render();
   <div class="py-12 sm:py-16">
     <div class="max-w-4xl mx-auto">
       <div class="mb-12">
-        <a href="/blog" class="inline-flex items-center gap-2 text-teal-400 hover:text-teal-300 transition-colors mb-8 group">
+        <a href={withBase('/blog')} class="inline-flex items-center gap-2 text-teal-400 hover:text-teal-300 transition-colors mb-8 group">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
           </svg>
@@ -39,15 +42,84 @@ const { Content } = await entry.render();
         </div>
       </div>
       
-      <article class="prose prose-lg dark:prose-invert max-w-none 
-        prose-headings:font-['Outfit'] prose-headings:text-white
-        prose-p:text-gray-400 prose-p:leading-relaxed
-        prose-img:rounded-2xl prose-img:shadow-2xl prose-img:border prose-img:border-gray-800
-        prose-a:text-teal-400 hover:prose-a:text-teal-300 transition-all
-        prose-strong:text-white prose-code:text-teal-300
-        prose-pre:bg-gray-900/50 prose-pre:border prose-pre:border-gray-800 prose-pre:backdrop-blur-sm">
+      <article class="article-content max-w-none">
         <Content />
       </article>
     </div>
   </div>
 </Layout>
+
+<style>
+  .article-content {
+    color: rgb(156 163 175);
+    font-size: 1.075rem;
+    line-height: 1.8;
+  }
+
+  .article-content :global(h2),
+  .article-content :global(h3),
+  .article-content :global(h4) {
+    color: white;
+    font-family: Outfit, sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 2rem 0 1rem;
+  }
+
+  .article-content :global(h2) {
+    font-size: 2rem;
+  }
+
+  .article-content :global(h3) {
+    font-size: 1.5rem;
+  }
+
+  .article-content :global(p),
+  .article-content :global(ul),
+  .article-content :global(ol),
+  .article-content :global(blockquote),
+  .article-content :global(pre) {
+    margin: 1rem 0;
+  }
+
+  .article-content :global(a) {
+    color: rgb(45 212 191);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .article-content :global(strong) {
+    color: white;
+  }
+
+  .article-content :global(code) {
+    color: rgb(94 234 212);
+    background: rgb(17 24 39 / 0.65);
+    border: 1px solid rgb(31 41 55);
+    border-radius: 0.375rem;
+    padding: 0.125rem 0.375rem;
+  }
+
+  .article-content :global(pre) {
+    background: rgb(17 24 39 / 0.65);
+    border: 1px solid rgb(31 41 55);
+    border-radius: 0.75rem;
+    overflow-x: auto;
+    padding: 1rem;
+  }
+
+  .article-content :global(pre code) {
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+
+  .article-content :global(img) {
+    border: 1px solid rgb(31 41 55);
+    border-radius: 0.75rem;
+    box-shadow: 0 20px 40px rgb(0 0 0 / 0.25);
+    height: auto;
+    margin: 1.5rem 0;
+    max-width: 100%;
+  }
+</style>

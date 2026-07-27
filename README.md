@@ -40,12 +40,18 @@ Welcome to the modernized version of the Al-Blogish portfolio. The project has b
    language: "en" 
    ---
    ```
-3. Write your content in standard Markdown. The `blog/index.astro` page will automatically scrape the new file and list it among the available posts!
+3. Put blog images in `public/blog/` and reference them from posts with the configured GitHub Pages base path, such as `/personal-sites/blog/screenshot.png`.
+4. Write your content in standard Markdown. The `blog/index.astro` page will automatically list the new post.
 
-## Deployment (Pending)
+## Deployment
 
-Since you asked to defer the CI/CD platform setup initially:
-- Vercel: Vercel supports Astro natively with zero configuration. You just push this repository, import the Vercel project, and Vercel automatically runs `npm run build` and serves `/dist/`.
-- GitHub Pages: If opting for GitHub pages, we can construct the `.github/workflows/deploy.yml` which will publish the `dist` generated output automatically when merging into `main`.
+The `.github/workflows/deploy.yml` workflow builds the Astro site and publishes it to GitHub Pages when pushing to `main` or `master`. The Astro config currently uses:
+
+```js
+site: 'https://hatamirais.github.io',
+base: '/personal-sites',
+```
+
+Keep `base` set to the repository name for a project page. If this becomes a user page at `https://hatamirais.github.io/`, remove the `base` option and update internal image paths accordingly.
 
 *(The original `sources/` folder is retained locally in this repository just for reference and can be freely ignored or deleted when fully transitioned).*
